@@ -1,10 +1,40 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Book | EDCA Dumpsters (Prototype)</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<meta name="robots" content="noindex,nofollow"><title>Book a Dumpster | EDCA Dumpster Rental (Prototype)</title>
+<meta name="description" content="Book an EDCA roll-off dumpster online with instant, taxes-included pricing.">
+<link rel="icon" href="https://alldumpstersrental.com/wp-content/uploads/2025/03/Artboard-1@2x.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><style>:root{--hero:url("https://alldumpstersrental.com/wp-content/uploads/2025/03/dumpsters.jpg")}</style></head><body>
 <div class="note">Concept prototype for review. Not the official website. Forms do not send anything.</div>
-<header><div class="wrap"><a class="logo" href="index.html">EDCA <span>DUMPSTERS</span></a><button id="menu" aria-expanded="false">Menu</button><nav><a href="index.html">Home</a><a href="sizes.html">Sizes &amp; prices</a><a href="areas.html">Areas</a><a href="why-us.html">Why us</a><a href="demolition.html">Demolition</a><a href="faq.html">FAQ</a><a href="book.html" class=on>Book</a></nav><a class="btn a call" href="tel:+19793736244">Call 979-373-6244</a></div></header>
-<main><div class="hero"><div class="wrap two"><div><div class="tag">Book online</div><h1>Book your dumpster</h1><p>Prefer to talk? Call 979-373-6244.</p></div><form data-demo><h3>Booking details</h3><label>Name<input name="name" required></label><label>Phone<input type="tel" name="phone" required minlength="10"></label><label>Delivery ZIP<input name="zip" required pattern="[0-9]{5}" inputmode="numeric"></label><label>Dumpster size<select name="size"><option>15-yard</option><option>20-yard</option><option>30-yard</option></select></label><label>Delivery date<input type="date" name="date" required></label><label>Notes<textarea name="notes" rows="3"></textarea></label><button class="btn d">Check availability</button><p class="msg" role="status"></p></form></div></div></main>
-<footer><div class="wrap"><div><div class="logo">EDCA <span>DUMPSTERS</span></div>Roll-off dumpsters &amp; demolition · Angleton, TX · Brazoria County</div><div><a href="tel:+19793736244">979-373-6244</a><br><a href="mailto:info@alldumpstersrental.com">info@alldumpstersrental.com</a><br></div></div></footer>
+<div class="top"><div class="wrap"><span>Dumpster rental across Brazoria County &amp; 5 surrounding counties</span><span>Call or text <b><a href="tel:+19793736244">(979) 373-6244</a></b> · Drop-offs 8am to 8pm</span></div></div>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="https://alldumpstersrental.com/wp-content/uploads/2025/03/Artboard-1@2x.png" alt="EDCA logo" width="58" height="58"><span><b>EDCA</b><small>Dumpster Rental</small></span></a>
+<nav><a href="index.html">Home</a><a href="dumpsters.html">Sizes &amp; prices</a><a href="roofing.html">Roofing</a><a href="service-area.html">Service area</a><a href="faq.html">FAQ</a></nav><button id="menu" aria-expanded="false">Menu</button>
+<a class="btn g call" href="book.html">Book now</a></div></header>
+<main>
+<div class="hero small"><div class="wrap"><span class="kicker">Book online</span><h1>Book your dumpster</h1><p class="lead">Pick a size and rental period, see your price with taxes included, and choose your delivery date.</p></div></div>
+<section class="bg2"><div class="wrap"><form id="booking" class="book"><div>
+<div class="step"><h3><i>1</i>What's the project?</h3><div class="opts">
+<button type="button" class="opt" data-type="general"><b>General debris</b><small>Cleanouts, remodels, construction</small></button>
+<button type="button" class="opt" data-type="roofing"><b>Roofing</b><small>Shingles and roofing material only</small></button></div></div>
+<div class="step"><h3><i>2</i>Choose a size</h3><div class="opts" id="sizes"></div></div>
+<div class="step"><h3><i>3</i>Rental period</h3><div class="opts" id="periods"></div><div class="warn" id="oneday">One-day rentals are not available for construction or remodeling materials.</div></div>
+<div class="step"><h3><i>4</i>Delivery</h3><div class="fields">
+<label class="full">Delivery address<input name="address" required autocomplete="street-address" placeholder="Street address"></label>
+<label>City<input name="city" required placeholder="e.g. Angleton"></label><label>ZIP<input name="zip" required pattern="[0-9]{5}" inputmode="numeric" placeholder="77515"></label>
+<label>Delivery date<input type="date" id="date" name="date" required></label>
+<label>Placement<select name="placement"><option>Driveway</option><option>Street (permit may apply)</option><option>Job site / other</option></select></label>
+<label class="full">Notes for the driver<textarea name="notes" rows="2" placeholder="Gate code, where to place it..."></textarea></label></div></div>
+<div class="step"><h3><i>5</i>Your details</h3><div class="fields">
+<label>Full name<input name="name" required autocomplete="name"></label><label>Mobile (for driver texts)<input type="tel" name="phone" required minlength="10" autocomplete="tel"></label>
+<label class="full">Email<input type="email" name="email" required autocomplete="email"></label></div></div>
+</div>
+<aside class="summary"><h3>Your order</h3><dl><dt>Dumpster</dt><dd id="s-size"></dd><dt>Rental</dt><dd id="s-period"></dd><dt>Weight</dt><dd id="s-tons"></dd><dt>Extra days</dt><dd id="s-extra"></dd><dt>Delivery</dt><dd id="s-date"></dd></dl>
+<div class="total"><span>Total</span><b id="s-total"></b></div><p class="fine">Taxes included. Delivery fee only for longer distances, confirmed before you pay. Drop-offs 8am to 8pm.</p>
+<button class="btn g">Confirm booking</button><p class="msg" id="msg" role="status"></p></aside></form></div></section></main>
+<section class="cta"><div class="wrap"><h2>Ready for a dumpster?</h2><div class="row"><a class="btn k" href="book.html">Book online</a><a class="btn ol" href="tel:+19793736244">Call or text (979) 373-6244</a></div></div></section>
+<footer><div class="wrap cols"><div><a class="brand" href="index.html"><img src="https://alldumpstersrental.com/wp-content/uploads/2025/03/Artboard-1@2x.png" alt="" width="58" height="58"><span><b>EDCA</b><small>Dumpster Rental</small></span></a>
+<p>Locally owned roll-off dumpster rental, based in Angleton, Texas. A service of EDCA Cleaning Services LLC.</p></div>
+<div><h4>Contact</h4><a href="tel:+19793736244">(979) 373-6244</a> (call or text)<br><a href="mailto:info@alldumpstersrental.com">info@alldumpstersrental.com</a><br>Drop-offs and pickups 8am to 8pm</div>
+<div><h4>Explore</h4><a href="dumpsters.html">Sizes &amp; prices</a><br><a href="roofing.html">Roofing dumpsters</a><br><a href="service-area.html">Service area</a><br><a href="book.html">Book online</a></div></div></footer>
+<div class="mbar"><a href="tel:+19793736244">Call or text</a><a href="book.html">Book online</a></div>
 <script src="script.js"></script></body></html>
